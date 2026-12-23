@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你该不该辞职 · 你的去意有几分</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#ffe4e6 55%,#e0e7ff);min-height:100vh;color:#1f2937}
+.wrap{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.badge{display:inline-block;background:#fff1f2;color:#e11d48;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:28px;line-height:1.35;margin-bottom:12px}
+.sub{color:#6b7280;font-size:15px;line-height:1.7;margin-bottom:20px}
+.meta{display:flex;gap:10px;margin-bottom:22px}
+.meta div{flex:1;background:#f9fafb;border-radius:12px;padding:12px 6px;text-align:center}
+.meta b{display:block;font-size:18px;color:#e11d48}
+.meta span{font-size:12px;color:#9ca3af}
+.btn{display:block;width:100%;border:none;background:linear-gradient(90deg,#f43f5e,#f97316);color:#fff;font-size:17px;font-weight:700;padding:16px;border-radius:14px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.note{font-size:12px;color:#9ca3af;text-align:center;margin-top:14px;line-height:1.6}
+.progress{height:8px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin-bottom:8px}
+.bar{height:100%;background:linear-gradient(90deg,#f43f5e,#f97316);border-radius:999px;transition:width .3s}
+.qnum{font-size:13px;color:#9ca3af;margin-bottom:16px}
+.q{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.opt{display:block;width:100%;text-align:left;background:#f9fafb;border:2px solid #f3f4f6;border-radius:14px;padding:16px;font-size:16px;line-height:1.5;margin-bottom:12px;cursor:pointer;color:#1f2937}
+.opt:active{border-color:#f43f5e;background:#fff1f2}
+.hidden{display:none}
+.type{font-size:34px;font-weight:800;text-align:center;margin:6px 0 4px}
+.tagline{text-align:center;color:#e11d48;font-weight:700;font-size:16px;margin-bottom:18px}
+.sec{margin-bottom:18px}
+.sec h3{font-size:15px;margin-bottom:8px}
+.sec p{font-size:15px;line-height:1.8;color:#374151}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:#fff1f2;color:#be123c;font-size:13px;padding:6px 12px;border-radius:999px}
+.dim{margin-bottom:12px}
+.dim label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.track{height:10px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#fb7185,#fb923c);border-radius:999px}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jobs div{background:#f9fafb;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px}
+.jobs small{display:block;font-weight:400;color:#9ca3af;font-size:12px;margin-top:4px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;color:#92400e}
+.ghost{background:#fff;color:#e11d48;border:2px solid #fecdd3;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="card" id="home">
+  <span class="badge">打工人趣味测试</span>
+  <h1>测测你该不该辞职<br>你的去意有几分？</h1>
+  <p class="sub">每天想辞职八百遍，到底是真该走，还是只是累了？20道题，测出你的去意指数、留恋原因和辞职底气。</p>
+  <div class="meta">
+    <div><b>20题</b><span>凭直觉选</span></div>
+    <div><b>3分钟</b><span>测完出报告</span></div>
+    <div><b>8种</b><span>辞职类型</span></div>
+  </div>
+  <button class="btn" onclick="start()">开始测试</button>
+  <p class="note">趣味测试，仅供娱乐参考，不作为辞职决策依据<br>今天也哄自己上班 · 出品</p>
+</div>
+<div class="card hidden" id="quiz">
+  <div class="progress"><div class="bar" id="bar" style="width:0%"></div></div>
+  <div class="qnum" id="qnum"></div>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+</div>
+<div class="card hidden" id="result">
+  <span class="badge" style="display:block;text-align:center;width:fit-content;margin:0 auto 10px">你的辞职类型是</span>
+  <div class="type" id="rtype"></div>
+  <div class="tagline" id="rtag"></div>
+  <div class="sec"><h3>你现在的状态</h3><p id="rdesc"></p></div>
+  <div class="sec"><h3>你的状态标签</h3><div class="tags" id="rtags"></div></div>
+  <div class="sec"><h3>四维指数图</h3><div id="rdims"></div></div>
+  <div class="sec"><h3>你适合的下一步</h3><div class="jobs" id="rjobs"></div></div>
+  <div class="sec"><h3>最该躲开的坑</h3><div class="warn" id="rwarn"></div></div>
+  <div class="sec"><h3>给你的建议</h3><p id="rtip"></p></div>
+  <button class="btn" onclick="location.reload()">再测一次</button>
+  <button class="btn ghost" onclick="share()">截图分享给同事测测</button>
+  <p class="note">趣味测试，仅供娱乐参考<br>今天也哄自己上班 · 出品</p>
+</div>
+</div>
+<script>
+var Q=[["周一早上醒来想到要上班，你？", [["想原地消失", "A"], ["还行吧，习惯了", "B"], ["大不了不干了", "C"], ["累，但还是爬起来", "D"]]], ["领导在群里@你，你的第一反应？", [["心跳加速，准没好事", "D"], ["又来了，烦死了", "A"], ["看看他又整什么活", "C"], ["正常回复就行", "B"]]], ["这份工作最让你舍不得的是？", [["没什么舍不得的", "A"], ["同事还不错", "B"], ["工资还算准时", "B"], ["离家近/通勤方便", "B"]]], ["你上一次因为工作开心是什么时候？", [["想不起来了", "A"], ["上周还有过", "B"], ["发工资那天", "D"], ["做出成果的时候", "C"]]], ["如果明天被裁，你会？", [["松一口气，甚至有点高兴", "A"], ["慌，房贷房租怎么办", "D"], ["拿赔偿走人，正好", "C"], ["有点难过，毕竟待久了", "B"]]], ["你的存款够你躺平多久？", [["半年以上，心里有底", "C"], ["三个月左右", "C"], ["一个月都够呛", "D"], ["月光，没存款", "D"]]], ["最近半年，你学到新东西了吗？", [["没有，天天重复", "A"], ["学了一点", "B"], ["在自学别的技能", "C"], ["忙得没空学", "D"]]], ["加班频率是？", [["天天加，命都快没了", "D"], ["经常加，没加班费", "A"], ["偶尔加，能接受", "B"], ["基本不加班", "B"]]], ["你偷偷看过招聘软件吗？", [["天天看，简历都更新了", "A"], ["偶尔刷刷", "D"], ["有猎头找我", "C"], ["没看过，挺安稳", "B"]]], ["工资和你的付出匹配吗？", [["严重不匹配，越想越气", "A"], ["马马虎虎", "B"], ["还行，在涨", "B"], ["不匹配但不敢走", "D"]]], ["想到五年后还在这家公司，你？", [["不敢想，太可怕了", "A"], ["应该升职了吧", "B"], ["那时我早自己干了", "C"], ["没想过，过一天算一天", "D"]]], ["同事离职时，你的心情是？", [["羡慕，我也想走", "A"], ["替他高兴，有点不舍", "B"], ["问问他去哪了，取经", "C"], ["又少一个干活的，活更累了", "D"]]], ["你的身体最近怎么样？", [["失眠、掉发、哪哪都疼", "D"], ["还行，就是累", "D"], ["挺好的", "B"], ["在健身，状态不错", "C"]]], ["领导画的饼，你还信吗？", [["一个标点符号都不信", "A"], ["半信半疑", "D"], ["看他兑现过没有", "C"], ["信，他人还不错", "B"]]], ["如果有下家涨薪30%，你？", [["立刻走，犹豫一秒算我输", "A"], ["纠结一下再走", "D"], ["谈谈条件再决定", "C"], ["不走，这边更安稳", "B"]]], ["你有副业或第二收入吗？", [["有，还在增长", "C"], ["在尝试，没赚到钱", "D"], ["没有，想搞没时间", "A"], ["没想过", "B"]]], ["周日晚上你的心情是？", [["焦虑到睡不着", "D"], ["有点丧", "A"], ["正常，明天继续", "B"], ["在忙自己的事，没空丧", "C"]]], ["这份工作对你的成长帮助大吗？", [["负增长，越干越废", "A"], ["有点帮助", "B"], ["平台不错，靠自己学", "C"], ["忙得没成长", "D"]]], ["你跟家人朋友吐槽工作的频率？", [["天天吐槽", "A"], ["偶尔吐槽", "D"], ["很少，挺满意", "B"], ["不吐槽，直接想办法", "C"]]], ["现在让你写辞职信，你？", [["分分钟写好，草稿都有了", "A"], ["想写但不敢发", "D"], ["等时机成熟就发", "C"], ["没想过写", "B"]]]];
+var TYPES={"A": {"name": "去意已决型", "tag": "心早走了，人还在工位", "desc": "你的去意指数拉满。不是一时冲动，是日积月累的失望。这份工作给不了你成长、钱和快乐中的任何一样，再耗下去只会更难受。你缺的不是决心，是一个体面的退场时机。", "tags": ["去意拉满", "早已心死", "只差时机"], "jobs": [["骑驴找马", "先拿下家再走"], ["裸辞休整", "存款够就敢"], ["转行试水", "换个赛道"], ["副业转正", "把备胎扶正"]], "warn": "别在情绪最上头的时候裸辞。气话说完，房租不会等你。先把下家或存款落实，再潇洒转身。", "tip": "给自己定一个最晚离职日期，倒计时期间只做两件事：投简历、存钱。日期一到，走。"}, "B": {"name": "安稳留恋型", "tag": "不是不想走，是这里还不错", "desc": "你对这份工作其实有感情。同事、通勤、稳定性，总有几样让你舍不得。你的烦恼多半是阶段性的累，不是真想走。换个地方，未必比现在好。", "tags": ["念旧", "求稳", "知足常乐"], "jobs": [["内部转岗", "换个新鲜感"], ["争取晋升", "把安稳变上升"], ["谈加薪", "用业绩说话"], ["发展副业", "安稳中找增量"]], "warn": "别被别人的辞职故事煽动。裸辞一时爽，找工作火葬场。你的安稳是很多人求不来的。", "tip": "把不满列出来，能谈的去谈，能改的去改。真改不了的，再考虑走也不迟。"}, "C": {"name": "底气十足型", "tag": "走不走，看我心情", "desc": "你有存款、有技能、有选择权。这份工作对你来说是选项之一，不是唯一出路。这种底气是最好的护身符：领导不敢随便拿捏你，你也不用忍气吞声。", "tags": ["有存款", "有技能", "有选择"], "jobs": [["谈判加薪", "底气就是筹码"], ["跳槽升级", "去更好的平台"], ["自己创业", "把能力变现"], ["半自由职业", "时间自己说了算"]], "warn": "底气足也别乱挥霍。跳槽前看清下家的真实情况，别从一个坑跳进另一个坑。", "tip": "把底气用在刀刃上：要么谈到更好的条件，要么去更好的地方。别在原地浪费选择权。"}, "D": {"name": "疲惫消耗型", "tag": "不是想走，是太累了", "desc": "你最大的问题是消耗：加班、内耗、身体报警。你未必讨厌这份工作本身，你是被累垮了。先分清：是工作不行，还是你需要休息。", "tags": ["身心俱疲", "内耗严重", "需要充电"], "jobs": [["请假休整", "先把电充满"], ["调整节奏", "拒绝无效加班"], ["换个团队", "换环境不换公司"], ["健康优先", "身体是本钱"]], "warn": "在最累的时候做的决定，往往最不理智。裸辞后发现哪都累，那就亏大了。", "tip": "先请三天假，睡饱、吃好、晒太阳。回来还想走，再认真规划离职。"}, "AB": {"name": "纠结拉扯型", "tag": "想走又舍不得，天天内耗", "desc": "你一半想逃，一半念旧。走，怕后悔；留，又不甘心。这种拉扯最耗人，时间就在纠结里溜走了。", "tags": ["纠结", "内耗", "下不了决心"], "jobs": [["列利弊清单", "用纸笔代替脑子"], ["设定deadline", "到期必须决定"], ["先面试看看", "用市场检验自己"], ["内部机会", "先看看有没有转机"]], "warn": "纠结超过三个月，本身就是答案：现状让你痛苦到需要纠结这么久。", "tip": "去面三家公司。拿到offer的那一刻，你的纠结会自动消失一半。"}, "AC": {"name": "蓄势待发型", "tag": "就差临门一脚", "desc": "你想走，也有底气走。存款、技能、下家方向都差不多了，就差最后一步。这种状态最适合干脆利落，别拖。", "tags": ["准备就绪", "只差一步", "干脆利落"], "jobs": [["正式投递", "把简历发出去"], ["谈好下家", "无缝衔接"], ["体面交接", "好聚好散"], ["开启新篇", "去更大的舞台"]], "warn": "别因为留恋一两个同事就无限延期。你的前途比人情重要。", "tip": "这周就把简历投出去。行动是治愈纠结的唯一解药。"}, "AD": {"name": "累到想逃型", "tag": "又累又想走，危险信号", "desc": "去意和消耗双高，这是最危险的组合：你既想逃离，又没力气规划。最容易冲动裸辞，然后在焦虑中随便找个下家。", "tags": ["双高预警", "冲动风险", "急需休整"], "jobs": [["先休息", "请假一周"], ["再规划", "休息完再想"], ["小步走", "先更新简历"], ["求助朋友", "别一个人扛"]], "warn": "千万别在崩溃边缘裸辞。先把人救回来，再谈去留。", "tip": "顺序别搞反：先休息，再决策。累到极点时，任何决定都是逃避。"}, "BC": {"name": "从容选择型", "tag": "留是选择，不是将就", "desc": "你留得住，也走得起。留恋是真的，底气也是真的。这种状态最健康：你不是被困住，你是主动选择。", "tags": ["从容", "主动选择", "心态稳"], "jobs": [["争取更多", "用底气谈条件"], ["长期规划", "把安稳变资产"], ["布局副业", "给未来加保险"], ["享受当下", "别没事找事"]], "warn": "别因为太安稳就停止成长。底气是消耗品，不更新就会过期。", "tip": "每年给自己做一次市场定价，知道自己值多少钱，心里永远有数。"}, "BD": {"name": "温水青蛙型", "tag": "累，但又不敢动", "desc": "你累是真累，舍不得也是真舍不得。安稳的代价是慢慢被消耗。温水煮青蛙最可怕的不是水温，是你忘了自己还能跳。", "tags": ["安逸陷阱", "慢慢消耗", "不敢动"], "jobs": [["学新技能", "给自己留后路"], ["攒底气", "先存够三个月"], ["小步尝试", "副业先跑起来"], ["设定目标", "一年后重新评估"]], "warn": "三年后的你，会感谢今天开始准备的你，也会埋怨今天继续躺平的你。", "tip": "不用立刻辞职，但从今天起，每周给未来留两小时。"}, "CD": {"name": "强撑能人型", "tag": "有本事，但快撑不住了", "desc": "你能力强、底气足，但消耗也大。能者多劳在你身上变成了能者过劳。再撑下去，底气会被身体透支掉。", "tags": ["能者过劳", "硬撑", "需要减负"], "jobs": [["谈减负", "把活分出去"], ["谈加薪", "付出要有回报"], ["跳槽减负", "去节奏对的地方"], ["强制休息", "把假期用完"]], "warn": "别用健康换底气。身体垮了，存款和技能都打折。", "tip": "把你的不可替代性变成谈判筹码，而不是加班理由。"}};
+var idx=0,score={A:0,B:0,C:0,D:0};
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  document.getElementById('bar').style.width=(idx/Q.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+Q.length+' 题';
+  document.getElementById('qtext').textContent=Q[idx][0];
+  var box=document.getElementById('opts');box.innerHTML='';
+  Q[idx][1].forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){score[o[1]]++;idx++;if(idx<Q.length){render();}else{finish();}};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function finish(){
+  var sorted=Object.keys(score).sort(function(a,b){return score[b]-score[a];});
+  var top=sorted[0],second=sorted[1];
+  var key=(score[top]-score[second]>=4)?top:[top,second].sort().join('');
+  var t=TYPES[key]||TYPES[top];
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rtype').textContent=t.name;
+  document.getElementById('rtag').textContent='「'+t.tag+'」';
+  document.getElementById('rdesc').textContent=t.desc;
+  document.getElementById('rtags').innerHTML=t.tags.map(function(x){return '<span>'+x+'</span>';}).join('');
+  var names={A:'去意指数',B:'留恋程度',C:'辞职底气',D:'消耗程度'};
+  document.getElementById('rdims').innerHTML=['A','B','C','D'].map(function(k){
+    var pct=Math.round(score[k]/Q.length*100);
+    return '<div class="dim"><label><span>'+names[k]+'</span><span>'+pct+'%</span></label><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+  }).join('');
+  document.getElementById('rjobs').innerHTML=t.jobs.map(function(j){return '<div>'+j[0]+'<small>'+j[1]+'</small></div>';}).join('');
+  document.getElementById('rwarn').textContent=t.warn;
+  document.getElementById('rtip').textContent=t.tip;
+  window.scrollTo(0,0);
+}
+function share(){alert('长按截图保存结果图，发给同事一起测测吧！');}
+</script>
+</body>
+</html>
