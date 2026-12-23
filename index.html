@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>测测你的打工天赋 · 你天生适合什么工作</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#fff7ed,#ffe4e6 55%,#e0e7ff);min-height:100vh;color:#1f2937}
+.wrap{max-width:480px;margin:0 auto;padding:24px 18px 40px}
+.card{background:#fff;border-radius:20px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.badge{display:inline-block;background:#fff1f2;color:#e11d48;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;margin-bottom:14px}
+h1{font-size:28px;line-height:1.35;margin-bottom:12px}
+.sub{color:#6b7280;font-size:15px;line-height:1.7;margin-bottom:20px}
+.meta{display:flex;gap:10px;margin-bottom:22px}
+.meta div{flex:1;background:#f9fafb;border-radius:12px;padding:12px 6px;text-align:center}
+.meta b{display:block;font-size:18px;color:#e11d48}
+.meta span{font-size:12px;color:#9ca3af}
+.btn{display:block;width:100%;border:none;background:linear-gradient(90deg,#f43f5e,#f97316);color:#fff;font-size:17px;font-weight:700;padding:16px;border-radius:14px;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.note{font-size:12px;color:#9ca3af;text-align:center;margin-top:14px;line-height:1.6}
+.progress{height:8px;background:#f3f4f6;border-radius:999px;overflow:hidden;margin-bottom:8px}
+.bar{height:100%;background:linear-gradient(90deg,#f43f5e,#f97316);border-radius:999px;transition:width .3s}
+.qnum{font-size:13px;color:#9ca3af;margin-bottom:16px}
+.q{font-size:20px;font-weight:700;line-height:1.5;margin-bottom:20px}
+.opt{display:block;width:100%;text-align:left;background:#f9fafb;border:2px solid #f3f4f6;border-radius:14px;padding:16px;font-size:16px;line-height:1.5;margin-bottom:12px;cursor:pointer;color:#1f2937}
+.opt:active{border-color:#f43f5e;background:#fff1f2}
+.hidden{display:none}
+.type{font-size:34px;font-weight:800;text-align:center;margin:6px 0 4px}
+.tagline{text-align:center;color:#e11d48;font-weight:700;font-size:16px;margin-bottom:18px}
+.sec{margin-bottom:18px}
+.sec h3{font-size:15px;margin-bottom:8px}
+.sec p{font-size:15px;line-height:1.8;color:#374151}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{background:#fff1f2;color:#be123c;font-size:13px;padding:6px 12px;border-radius:999px}
+.dim{margin-bottom:12px}
+.dim label{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
+.track{height:10px;background:#f3f4f6;border-radius:999px;overflow:hidden}
+.fill{height:100%;background:linear-gradient(90deg,#fb7185,#fb923c);border-radius:999px}
+.jobs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.jobs div{background:#f9fafb;border-radius:12px;padding:14px;text-align:center;font-weight:700;font-size:15px}
+.jobs small{display:block;font-weight:400;color:#9ca3af;font-size:12px;margin-top:4px}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:14px;font-size:14px;line-height:1.7;color:#92400e}
+.ghost{background:#fff;color:#e11d48;border:2px solid #fecdd3;margin-top:12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- 首页 -->
+<div class="card" id="home">
+  <span class="badge">打工人趣味测试</span>
+  <h1>测测你的打工天赋<br>你天生适合什么工作？</h1>
+  <p class="sub">为什么有的人上班像充电，有的人上班像上坟？不是你不行，是位置没放对。20道题，测出你的天赋类型、最适合的岗位和最该躲开的坑。</p>
+  <div class="meta">
+    <div><b>20题</b><span>凭直觉选</span></div>
+    <div><b>3分钟</b><span>测完出报告</span></div>
+    <div><b>8种</b><span>天赋类型</span></div>
+  </div>
+  <button class="btn" onclick="start()">开始测试</button>
+  <p class="note">趣味测试，仅供娱乐参考，不作为职业选择依据<br>今天也哄自己上班 · 出品</p>
+</div>
+
+<!-- 答题 -->
+<div class="card hidden" id="quiz">
+  <div class="progress"><div class="bar" id="bar" style="width:0%"></div></div>
+  <div class="qnum" id="qnum"></div>
+  <div class="q" id="qtext"></div>
+  <div id="opts"></div>
+</div>
+
+<!-- 结果 -->
+<div class="card hidden" id="result">
+  <span class="badge" style="display:block;text-align:center;width:fit-content;margin:0 auto 10px">你的打工天赋是</span>
+  <div class="type" id="rtype"></div>
+  <div class="tagline" id="rtag"></div>
+  <div class="sec"><h3>你是什么样的人</h3><p id="rdesc"></p></div>
+  <div class="sec"><h3>你的天赋标签</h3><div class="tags" id="rtags"></div></div>
+  <div class="sec"><h3>四维能力图</h3><div id="rdims"></div></div>
+  <div class="sec"><h3>最适合你的工作</h3><div class="jobs" id="rjobs"></div></div>
+  <div class="sec"><h3>最该躲开的坑</h3><div class="warn" id="rwarn"></div></div>
+  <div class="sec"><h3>给你的上班建议</h3><p id="rtip"></p></div>
+  <button class="btn" onclick="location.reload()">再测一次</button>
+  <button class="btn ghost" onclick="share()">截图分享给同事测测</button>
+  <p class="note">趣味测试，仅供娱乐参考<br>今天也哄自己上班 · 出品</p>
+</div>
+
+</div>
+<script>
+// 四维: A行动执行 B社交沟通 C逻辑分析 D创意表达
+var Q=[
+["周一早上醒来，你的第一反应是？",[["翻身再睡5分钟，闹钟是仇人","D"],["列一下今天要干的事，心里有数","C"],["想想中午和谁拼饭","B"],["直接起床，干就完了","A"]]],
+["开会时你最常扮演的角色是？",[["提想法、抛点子的人","D"],["记笔记、捋逻辑的人","C"],["调节气氛、接话的人","B"],["催进度、定deadline的人","A"]]],
+["领导临时甩来一个急活，你会？",[["先拆解：要什么、什么时候要","C"],["先干起来，边干边想","A"],["先找人帮忙分担","B"],["先想想有没有更巧的办法","D"]]],
+["你最受不了哪种工作状态？",[["天天重复，没一点新花样","D"],["没人说话，闷头干一天","B"],["目标模糊，不知道干啥","C"],["光开会不动手，磨洋工","A"]]],
+["同事都说你最大的优点是？",[["靠谱，交给你放心","A"],["好相处，谁都聊得来","B"],["脑子清楚，分析问题准","C"],["有想法，点子特别多","D"]]],
+["周末你最想怎么过？",[["约朋友出门浪","B"],["宅家研究新东西","C"],["搞点自己的小创作","D"],["运动、爬山，出一身汗","A"]]],
+["面对一个从没做过的任务，你？",[["先查资料，把原理搞懂","C"],["先上手试，错了再改","A"],["先问问做过的人","B"],["先想想能不能玩出新花样","D"]]],
+["你更喜欢哪种夸奖？",[["你效率真高","A"],["跟你合作真舒服","B"],["你想得真周全","C"],["你这个想法绝了","D"]]],
+["工作中最让你有成就感的瞬间是？",[["搞定一个难缠的客户/同事","B"],["做出一个大家都夸的作品","D"],["把一堆烂摊子理顺了","C"],["提前完成，超额交付","A"]]],
+["如果可以选，你的工位想挨着谁？",[["话痨同事，热闹","B"],["安静的角落，谁也别打扰","C"],["窗边，灵感说来就来","D"],["领导附近，方便汇报推进","A"]]],
+["你处理矛盾的方式通常是？",[["摆事实讲道理","C"],["先缓和气氛，再谈事","B"],["直接摊开说，速战速决","A"],["换个角度，找个双赢的法子","D"]]],
+["以下哪句话最像你？",[["想那么多干嘛，先做再说","A"],["大家好才是真的好","B"],["凡事预则立，不预则废","C"],["人生苦短，必须好玩","D"]]],
+["你学新东西的速度取决于？",[["有没有人带我一起学","B"],["能不能立刻上手练","A"],["原理讲没讲透","C"],["好不好玩，有没有意思","D"]]],
+["年底述职，你最想展示的是？",[["我达成的数字和结果","A"],["我协调推动的项目","B"],["我优化的流程和方法","C"],["我做出的爆款和创意","D"]]],
+["你最怕哪种领导？",[["朝令夕改，没个准谱","C"],["只会画饼，不给资源","A"],["冷冰冰，不近人情","B"],["扼杀想法，什么都要按老规矩","D"]]],
+["团队聚餐时，你通常是？",[["组织张罗的那个","B"],["默默干饭，偶尔接话","C"],["讲段子逗大家笑的","D"],["提前订好包间算好账的","A"]]],
+["一份工作最吸引你的是？",[["能赚钱，回报明确","A"],["氛围好，同事合得来","B"],["能学到真本事","C"],["自由度高，能发挥","D"]]],
+["你手机里最常用的App类型是？",[["效率工具、日历待办","A"],["社交聊天","B"],["资讯、知识类","C"],["视频、创作类","D"]]],
+["遇到瓶颈时，你的第一反应是？",[["找人聊聊，换换脑子","B"],["复盘数据，找原因","C"],["出去走走，等灵感","D"],["加大力度，硬冲过去","A"]]],
+["十年后你希望自己是？",[["独当一面的负责人","A"],["人脉广、口碑好的人","B"],["某个领域的专家","C"],["有自己作品的人","D"]]]
+];
+var TYPES={
+"A":{name:"冲锋型实干家",tag:"干就完了，犹豫就会败北",desc:"你是团队里的发动机。别人还在讨论，你已经干完一半了。你的天赋是把想法变成结果，执行力强、抗压、目标感明确。缺点是容易嫌别人慢，偶尔会因为冲太快忽略细节和感受。",tags:["执行力爆表","目标感强","抗压王者","说干就干"],jobs:[["项目经理","推进型岗位"],["销售/商务","结果导向"],["运营负责人","落地为王"],["创业者","自己当老板"]],warn:"纯文职、纯流程岗会把你憋坏。天天填表走流程、没有明确目标的工作，慎入。",tip:"给自己配一个细心的搭档，你负责冲，他负责查漏。开会前先听完别人的话再拍板，能少走很多弯路。"},
+"B":{name:"人气型连接者",tag:"有你在的地方，就有气氛",desc:"你是天生的气氛组组长兼关系润滑剂。跟谁都能聊到一块去，协调、沟通、安抚人心是你的超能力。团队里有矛盾，找你准没错。缺点是容易把别人的事揽到自己身上，累了也不好意思说。",tags:["亲和力满格","沟通高手","协调专家","人脉广"],jobs:[["客户经理","关系就是生产力"],["人力资源","懂人心"],["社群/活动运营","聚人气"],["公关/商务","长袖善舞"]],warn:"长期独自闷头干的岗位会让你枯萎。完全没有人际互动的工作，再赚钱也要慎重。",tip:"学会说不。你的好人缘是资产，不是义务。把帮人的时间留给真正重要的人和事。"},
+"C":{name:"军师型分析师",tag:"谋定而后动，算无遗策",desc:"你是团队的大脑。别人凭感觉，你凭逻辑；别人慌了，你已经把利弊列成表了。你的天赋是拆解问题、优化流程、提前预判风险。缺点是想太多容易错过时机，也不太爱抛头露面邀功。",tags:["逻辑清晰","深谋远虑","细节控","靠谱智囊"],jobs:[["数据分析","用数字说话"],["产品经理","逻辑与用户"],["财务/风控","严谨为王"],["咨询/研究","智力变现"]],warn:"全靠临场发挥、朝令夕改的环境会让你崩溃。没有规则、只拼嗓门的团队，躲远点。",tip:"完成比完美重要。给自己定一个思考截止时间，到点就交。也要学会主动汇报，你的功劳值得被看见。"},
+"D":{name:"灵感型创造者",tag:"脑洞就是生产力",desc:"你是团队的点子王。别人眼里的难题，你总能拐个弯找到新解法。你的天赋是创意、审美和表达，做出让人眼前一亮的东西是你最大的快乐。缺点是三分钟热度，重复性的收尾工作容易让你走神。",tags:["脑洞大开","审美在线","表达欲强","不走寻常路"],jobs:[["内容创作","靠作品说话"],["设计/策划","创意变现"],["新媒体运营","网感天赋"],["自由职业","自己说了算"]],warn:"高度重复、按部就班的流水线工作是你的天敌。没有发挥空间的岗位，再稳定也留不住你。",tip:"把灵感落成作品再谈下一个。给自己找一个能收尾的搭档，或者用清单逼自己把最后一公里走完。"},
+"AB":{name:"领袖型推动者",tag:"能带队，能打仗",desc:"你既能冲锋又能聚人，是天生的带队者。目标明确时你冲在最前，人心散了你能把大家拉回来。你的天赋是影响力和行动力的结合。缺点是容易什么都自己扛，忘了培养接班人。",tags:["领导力","感染力","行动派","大局观"],jobs:[["团队负责人","带兵打仗"],["销售总监","业绩+人心"],["创业合伙人","开疆拓土"],["业务线负责人","独当一面"]],warn:"没有决策权、只能听命行事的岗位会埋没你。你需要能拍板的位置。",tip:"学会授权。把活分出去不是偷懒，是让团队长大，你也才能往上走。"},
+"AC":{name:"操盘型运营官",tag:"既会算账，又能落地",desc:"你是最稀缺的那种人：想得清楚，还干得出来。既能拆解目标、算清投入产出，又能亲自下场把事推进到底。缺点是标准太高，对自己和别人都容易苛刻。",tags:["全能选手","结果导向","条理分明","值得托付"],jobs:[["运营负责人","增长操盘"],["项目总监","统筹全局"],["产品运营","数据+落地"],["独立创业者","一人成军"]],warn:"只出主意不落地、或者只干活没话语权的岗位都浪费你。要找能全程负责的位置。",tip:"偶尔放过自己。80分的交付按时交，比100分的迟到更有价值。"},
+"AD":{name:"开拓型冒险家",tag:"哪里有新机会，哪里就有你",desc:"你对新事物有天然的嗅觉，还敢第一个冲上去试。别人观望时你已经在路上了。你的天赋是开拓和破局。缺点是新鲜感一过就想换战场，守成不是你的强项。",tags:["敢闯敢试","嗅觉敏锐","破局者","精力旺盛"],jobs:[["市场开拓","从0到1"],["新业务负责人","拓荒者"],["内容创业者","追风口的人"],["销售先锋","打开局面"]],warn:"守成型、维护型的岗位会让你迅速失去动力。已经成熟稳定的盘子，不适合你。",tip:"开拓完记得留一个守成的搭档。你负责打江山，他负责守江山，组合才是王炸。"},
+"BC":{name:"智囊型协调者",tag:"懂人心，也懂逻辑",desc:"你既能看清局势，又能照顾每个人的感受，是团队里最稳的那根定海神针。你的天赋是把复杂的人和事都理顺。缺点是太顾全大局，容易委屈自己。",tags:["情商智商双高","稳重可靠","善于倾听","大局意识"],jobs:[["人力资源专家","懂人懂事"],["项目协调","润滑剂+大脑"],["客户成功","长期关系"],["行政/运营管理","井井有条"]],warn:"纯拼个人业绩、你死我活的竞争环境不适合你。你的价值在协作里最大化。",tip:"把自己的需求也排进日程表。照顾好自己，你才能一直照顾别人。"},
+"BD":{name:"魅力型表达者",tag:"开口就是舞台",desc:"你天生有观众缘。讲故事、做内容、带动气氛都是你的主场，别人羡慕的网感和镜头感你与生俱来。缺点是容易被情绪带着走，数据复盘这种枯燥活儿你不太爱干。",tags:["表达力强","网感好","感染力","人气担当"],jobs:[["主播/博主","靠魅力吃饭"],["新媒体运营","内容+互动"],["培训讲师","舞台型人才"],["品牌公关","门面担当"]],warn:"完全幕后、没人看得见的岗位会浪费你的天赋。你需要舞台和反馈。",tip:"魅力加数据才是绝杀。每周花一小时看后台数据，你的成长速度会翻倍。"},
+"CD":{name:"匠人型造物者",tag:"把想法做成作品的人",desc:"你既有脑洞又有耐心，能把一个想法打磨成真正拿得出手的作品。你的天赋是深度和审美的结合，适合做长期主义的事。缺点是不太会推销自己，酒香也怕巷子深。",tags:["匠心","审美高级","专注力强","作品意识"],jobs:[["设计师","用作品说话"],["产品设计","逻辑+美感"],["独立创作者","长期主义"],["研发/工程师","造物者"]],warn:"快节奏、只看短期数据的环境会消耗你。你需要能沉下心打磨的空间。",tip:"学会展示。把过程发出来、把作品晒出去，被看见本身就是能力的一部分。"}
+};
+var idx=0,score={A:0,B:0,C:0,D:0};
+function start(){document.getElementById('home').classList.add('hidden');document.getElementById('quiz').classList.remove('hidden');render();}
+function render(){
+  document.getElementById('bar').style.width=(idx/Q.length*100)+'%';
+  document.getElementById('qnum').textContent='第 '+(idx+1)+' / '+Q.length+' 题';
+  document.getElementById('qtext').textContent=Q[idx][0];
+  var box=document.getElementById('opts');box.innerHTML='';
+  Q[idx][1].forEach(function(o){
+    var b=document.createElement('button');b.className='opt';b.textContent=o[0];
+    b.onclick=function(){score[o[1]]++;idx++;if(idx<Q.length){render();}else{finish();}};
+    box.appendChild(b);
+  });
+  window.scrollTo(0,0);
+}
+function finish(){
+  var sorted=Object.keys(score).sort(function(a,b){return score[b]-score[a];});
+  var top=sorted[0],second=sorted[1];
+  var key=(score[top]-score[second]>=4)?top:[top,second].sort().join('');
+  var t=TYPES[key]||TYPES[top];
+  document.getElementById('quiz').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('rtype').textContent=t.name;
+  document.getElementById('rtag').textContent='「'+t.tag+'」';
+  document.getElementById('rdesc').textContent=t.desc;
+  document.getElementById('rtags').innerHTML=t.tags.map(function(x){return '<span>'+x+'</span>';}).join('');
+  var names={A:'行动执行',B:'社交沟通',C:'逻辑分析',D:'创意表达'};
+  document.getElementById('rdims').innerHTML=['A','B','C','D'].map(function(k){
+    var pct=Math.round(score[k]/Q.length*100);
+    return '<div class="dim"><label><span>'+names[k]+'</span><span>'+pct+'%</span></label><div class="track"><div class="fill" style="width:'+pct+'%"></div></div></div>';
+  }).join('');
+  document.getElementById('rjobs').innerHTML=t.jobs.map(function(j){return '<div>'+j[0]+'<small>'+j[1]+'</small></div>';}).join('');
+  document.getElementById('rwarn').textContent=t.warn;
+  document.getElementById('rtip').textContent=t.tip;
+  window.scrollTo(0,0);
+}
+function share(){alert('长按截图保存结果图，发给同事一起测测吧！');}
+</script>
+</body>
+</html>
